@@ -1,0 +1,16 @@
+{
+  "appId": "com.anzu.belal",
+  "appName": "Anzu",
+  "webDir": "www",
+  "backgroundColor": "#0b1a3a",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "disable",
+      "style": "DARK",
+      "hidden": true
+    }
+  }
+}

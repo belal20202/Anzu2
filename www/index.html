@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1a3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>Anzu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="pill" id="hudDist">0 م</div>
+    <button id="btnPause" class="icon-btn" aria-label="إيقاف مؤقت">❚❚</button>
+    <div class="pill gold" id="hudCoins"><i class="cic"></i><b>0</b></div>
+  </div>
+  <div id="hudPowers">
+    <div class="pchip" id="pw_magnet"><span>🧲</span><div class="pbar"><i id="pwb_magnet"></i></div><em class="ps" id="pws_magnet"></em></div>
+    <div class="pchip" id="pw_shield"><span>🛡️</span><div class="pbar"><i id="pwb_shield"></i></div><em class="ps" id="pws_shield"></em></div>
+    <div class="pchip" id="pw_slow"><span>⏳</span><div class="pbar"><i id="pwb_slow"></i></div><em class="ps" id="pws_slow"></em></div>
+    <div class="pchip" id="pw_double"><span>💰</span><div class="pbar"><i id="pwb_double"></i></div><em class="ps" id="pws_double"></em></div>
+  </div>
+    <div id="hudPhase"></div>
+  <div id="hudHint">اضغط للطيران</div>
+</div>
+
+<section id="story" class="screen hidden story">
+  <div class="story-card">
+    <div class="story-mark">🐦</div>
+    <div id="storyBox"><h3 id="storyTitle"></h3><p id="storyText"></p></div>
+    <div class="dots" id="storyDots"></div>
+    <div class="row">
+      <button id="storySkip" class="btn ghost">تخطي</button>
+      <button id="storyNext" class="btn">التالي</button>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="screen hidden menu">
+  <div class="menu-top">
+    <button class="pill gold pillbtn" id="menuCoins" aria-label="المتجر"><i class="cic"></i><b>0</b></button>
+    <div class="pill" id="menuBest"><span>🏆</span><b></b></div>
+  </div>
+  <div class="logo">
+    <h1>Anzu</h1>
+  </div>
+  <div class="grow"></div>
+  <div class="menu-btns">
+    <button class="btn big" id="btnPlay">▶ العب</button>
+    <div class="grid2">
+      <button class="btn" id="btnShop">🛍️ المتجر</button>
+      <button class="btn rel" id="btnMissions">📜 المهام<i class="dot hidden" id="dotMis"></i></button>
+      <button class="btn rel" id="btnDaily">🎁 الجوائز<i class="dot hidden" id="dotDaily"></i></button>
+      <button class="btn" id="btnSettings">⚙️ الإعدادات</button>
+    </div>
+  </div>
+  <div class="made" role="img" aria-label="صنع في العراق">
+    <div class="made-in">
+      <span class="flag"><i class="fl-r"></i><i class="fl-w"><svg viewBox="0 0 60 12" aria-hidden="true"><text x="30" y="9.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#007a3d" font-family="Noto Naskh Arabic,Tahoma,serif">الله أكبر</text></svg></i><i class="fl-b"></i><u class="fl-shine"></u></span>
+      <b class="made-tx">صنع في العراق</b>
+      <i class="spk s1">✦</i><i class="spk s2">✦</i><i class="spk s3">✦</i>
+    </div>
+  </div>
+</section>
+
+<section id="shop" class="screen hidden panel">
+  <header><button class="icon-btn" data-back aria-label="رجوع">➜</button><h2>المتجر</h2><div class="pill gold" id="shopCoins"></div></header>
+  <div class="tabs"><button class="tab on" data-tab="skins">الأزياء</button><button class="tab" data-tab="ups">القدرات</button></div>
+  <div id="shopList" class="grid-cards"></div>
+</section>
+
+<section id="missions" class="screen hidden panel">
+  <header><button class="icon-btn" data-back aria-label="رجوع">➜</button><h2>مهام اليوم</h2><span></span></header>
+  <p class="sub">تتجدد المهام العشر تلقائياً كل يوم</p>
+  <div id="misList" class="list-cards"></div>
+</section>
+
+<section id="daily" class="screen hidden panel">
+  <header><button class="icon-btn" data-back aria-label="رجوع">➜</button><h2>المكافآت اليومية</h2><span></span></header>
+  <div class="d-prog"><div class="dp-top"><b id="dgTitle"></b><small id="dgNote"></small></div><div class="bar"><i id="dgBar"></i></div></div>
+  <div id="dailyGrid"></div>
+  <button id="dailyClaim" class="btn big">استلم مكافأة اليوم</button>
+</section>
+
+<section id="settings" class="screen hidden panel">
+  <header><button class="icon-btn" data-back aria-label="رجوع">➜</button><h2>الإعدادات</h2><span></span></header>
+  <div id="setList" class="list-cards"></div>
+</section>
+
+<section id="pause" class="screen hidden dim center">
+  <div class="modal"><h2>إيقاف مؤقت</h2>
+    <button class="btn big" id="btnResume">متابعة</button>
+    <button class="btn ghost" id="btnQuit">الصفحة الرئيسية</button>
+  </div>
+</section>
+
+<section id="over" class="screen hidden dim center">
+  <div class="modal over">
+    <h2>انتهت الجولة</h2>
+    <div class="ov-dist" id="ovDist">0 م</div>
+    <div class="ov-best" id="ovBest"></div>
+    <div class="ov-coins" id="ovCoins"></div>
+    <small id="ovTotal"></small>
+    <button class="btn big" id="btnReplay">↻ إعادة اللعب</button>
+    <button class="btn ghost" id="btnHome">الصفحة الرئيسية</button>
+  </div>
+</section>
+
+<div id="privacy" class="hidden overlay">
+  <div class="priv-box"><button id="privClose" class="icon-btn">✕</button><iframe id="privFrame" title="سياسة الخصوصية"></iframe></div>
+</div>
+<div id="dialog" class="hidden overlay">
+  <div class="modal"><p id="dlgMsg"></p><div class="row"><button class="btn ghost" id="dlgNo">إلغاء</button><button class="btn danger" id="dlgOk">تأكيد</button></div></div>
+</div>
+<div id="dailyPop" class="hidden overlay">
+  <div class="modal"><div class="gift">🎁</div><h2>مكافأتك اليومية جاهزة!</h2><div class="wk" id="dpWk"></div><small id="dpDay"></small><div class="ov-coins" id="dpAmt"></div>
+    <button class="btn big" id="dpClaim">استلم الآن</button><button class="btn ghost" id="dpLater">لاحقاً</button></div>
+</div>
+<div id="quest" class="hidden"><div class="q-ic">🏆</div><div class="q-tx"><small>مهمة منجزة!</small><b id="qTitle"></b></div><div class="q-rw" id="qRw"></div><i class="q-shine"></i></div>
+<div id="toast"></div>
+
+<script src="js/util.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/skins.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
